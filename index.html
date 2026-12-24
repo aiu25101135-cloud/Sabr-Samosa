@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sabr Samosa | Made with patience</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="#home">Sabr Samosa</a>
+
+        <nav>
+            <a href="#shop">Menu</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="btn" id="openCart">
+            Cart <b id="count">0</b>
+        </button>
+    </header>
+
+    <main>
+
+        <section id="home" class="story">
+            <div class="stage">
+
+                <div class="window">
+                    <div class="room">
+                        <i class="door"></i>
+                        <i class="slats"></i>
+                        <i class="table"></i>
+                    </div>
+
+                    <img src="images/scene.jpg" alt="">
+                </div>
+
+                <div class="intro">
+                    <h1>Good things<br>take <em>sabr</em>.</h1>
+
+                    <p>
+                        Hand-folded samosas made by women home cooks.
+                        Every 10 samosas you buy gives 1 free meal.
+                    </p>
+
+                    <a class="btn" href="#shop">Order samosas</a>
+                </div>
+
+                <h2 class="caption">
+                    A shared table,<br>
+                    <em>one samosa</em> at a time.
+                </h2>
+
+                <div class="item round" data-a="80,38,17" data-b="26,72,18">
+                    <span class="tag">Aloo RM2.00</span>
+                    <img src="images/aloo.jpg" alt="aloo samosas">
+                </div>
+
+                <div class="item round" data-a="60,62,19" data-b="42,70,17">
+                    <span class="tag">Paneer RM3.50</span>
+                    <img src="images/paneer.jpg" alt="paneer samosas">
+                </div>
+
+                <div class="item round" data-a="87,77,17" data-b="59,72,18">
+                    <span class="tag">Chicken RM3.00</span>
+                    <img src="images/chicken.jpg" alt="chicken samosas">
+                </div>
+
+                <div class="item round" data-a="47,93,14" data-b="74,70,16">
+                    <span class="tag">Chocolate RM3.00</span>
+                    <img src="images/chocolate.jpg" alt="chocolate samosas">
+                </div>
+
+            </div>
+        </section>
+
+        <div class="grow">
+            <div class="stage">
+                <div class="frame">
+                    <img src="images/about.jpg" alt="">
+                </div>
+
+                <p class="word">Sabr Samosa</p>
+            </div>
+        </div>
+
+        <section id="shop">
+            <h2>Our menu</h2>
+
+            <div class="tools">
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search samosas"
+                    aria-label="Search samosas"
+                >
+
+                <div id="filters">
+                    <button class="on" data-c="all">All</button>
+                    <button data-c="veg">Veg</button>
+                    <button data-c="nonveg">Non-veg</button>
+                    <button data-c="sweet">Sweet</button>
+                </div>
+            </div>
+
+            <div id="grid"></div>
+        </section>
+
+        <section id="about" class="split">
+
+            <div class="media" data-name="Our kitchen">
+                <img src="images/about.jpg" alt="Women folding samosas together">
+            </div>
+
+            <div>
+                <h2>About us</h2>
+
+                <p>
+                    Sabr means patience. We are a community kitchen
+                    where women earn a fair, steady income from a
+                    skill they already have.
+                </p>
+
+                <h3>Our impact goals</h3>
+
+                <ul>
+                    <li>Paid work and food-safety training for women</li>
+                    <li>1 free meal for every 10 samosas sold</li>
+                    <li>Paper and leaf packaging instead of plastic</li>
+                    <li>Used cooking oil sent for recycling</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <section id="reviews">
+            <h2>Customer feedback</h2>
+
+            <p>Sample reviews. Add your own below.</p>
+
+            <div id="reviewList"></div>
+
+            <form id="reviewForm" novalidate>
+
+                <label>
+                    Your name
+                    <input name="name">
+                </label>
+
+                <label>
+                    Your feedback
+                    <textarea name="message"></textarea>
+                </label>
+
+                <button class="btn">Post feedback</button>
+
+                <p class="note"></p>
+            </form>
+        </section>
+
+        <section id="contact" class="split">
+
+            <div>
+                <h2>Contact us</h2>
+
+                <p>
+                    Sabr Samosa Community Kitchen<br>
+                    Alor Setar, Kedah, Malaysia<br>
+                    Phone: +60 12-345 6789<br>
+                    Email: sabrsamosa@gmail.com
+                </p>
+            </div>
+
+            <form id="contactForm" novalidate>
+
+                <label>
+                    Name
+                    <input name="name">
+                </label>
+
+                <label>
+                    Email
+                    <input name="email" type="email">
+                </label>
+
+                <label>
+                    Message
+                    <textarea name="message"></textarea>
+                </label>
+
+                <button class="btn">Send message</button>
+
+                <p class="note"></p>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Sabr Samosa.
+    </footer>
+
+    <dialog id="detail"></dialog>
+
+    <dialog id="cart">
+
+        <div class="top">
+            <h2>Checkout</h2>
+            <button class="close" aria-label="Close">✕</button>
+        </div>
+
+        <ol class="steps">
+            <li>Cart</li>
+            <li>Delivery</li>
+            <li>Payment</li>
+        </ol>
+
+        <section data-step="0">
+
+            <div id="items"></div>
+
+            <div class="promo">
+                <input
+                    id="promo"
+                    placeholder="Promo code: SABR10"
+                    aria-label="Promo code"
+                >
+
+                <button id="apply">Apply</button>
+            </div>
+
+            <div id="totals"></div>
+
+            <button class="btn wide" id="toDelivery">
+                Continue to delivery
+            </button>
+
+            <p class="note"></p>
+        </section>
+
+        <form data-step="1" id="deliveryForm" novalidate>
+
+            <label>
+                Full name
+                <input name="name">
+            </label>
+
+            <label>
+                Phone
+                <input
+                    name="phone"
+                    inputmode="tel"
+                    placeholder="0123456789"
+                >
+            </label>
+
+            <label>
+                Email
+                <input name="email" type="email">
+            </label>
+
+            <label>
+                Address
+                <textarea name="address"></textarea>
+            </label>
+
+            <button class="btn wide">
+                Continue to payment
+            </button>
+
+            <button type="button" class="wide" data-go="0">
+                Back
+            </button>
+
+            <p class="note"></p>
+        </form>
+
+        <form data-step="2" id="payForm">
+
+            <p class="secure">
+                Demo payment.
+            </p>
+
+            <label class="method">
+                <input
+                    type="radio"
+                    name="pay"
+                    value="FPX online banking"
+                    checked
+                >
+                <b>FPX online banking</b>
+                <small>Pay from your bank</small>
+            </label>
+
+            <label class="method">
+                <input
+                    type="radio"
+                    name="pay"
+                    value="E-wallet"
+                >
+                <b>E-wallet</b>
+                <small>Touch ’n Go, GrabPay</small>
+            </label>
+
+            <label class="method">
+                <input
+                    type="radio"
+                    name="pay"
+                    value="Card"
+                >
+                <b>Card</b>
+                <small>Visa, Mastercard</small>
+            </label>
+
+            <label class="method">
+                <input
+                    type="radio"
+                    name="pay"
+                    value="Cash on delivery"
+                >
+                <b>Cash on delivery</b>
+                <small>Pay at your door</small>
+            </label>
+
+            <button class="btn wide" id="payBtn">
+                Pay
+            </button>
+
+            <button type="button" class="wide" data-go="1">
+                Back
+            </button>
+
+        </form>
+
+        <section data-step="3" class="done">
+
+            <div class="spinner"></div>
+
+            <svg viewBox="0 0 52 52">
+                <circle cx="26" cy="26" r="24"/>
+                <path d="M15 27l8 8 15-17"/>
+            </svg>
+
+            <div id="receipt" aria-live="polite"></div>
+
+        </section>
+
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+    <script src="script.js?v=3"></script>
+
+</body>
+</html>
