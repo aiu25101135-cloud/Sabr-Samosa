@@ -1,4 +1,3 @@
-// ===== 1. Data =====
 const products = [
   ['aloo', 'Classic Aloo', 2, 'veg', 'Spiced potato and peas in a crisp, flaky shell.'],
   ['paneer', 'Paneer Tikka', 3.5, 'veg', 'Smoky paneer, capsicum and tikka spices.'],
@@ -11,7 +10,6 @@ const products = [
 ].map(([id, name, price, cat, desc]) => ({ id, name, price, cat, desc }));
 const DELIVERY = 5, FREE_OVER = 30;
 
-// ===== 2. Helpers and state =====
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const money = n => 'RM' + n.toFixed(2);
@@ -23,7 +21,6 @@ try {
   for (const id in saved) if (find(id)) cart[id] = saved[id];
 } catch (e) {}
 
-// ===== 3. Menu =====
 const picture = p => `<div class="media" data-name="${p.name}" data-view="${p.id}"><img src="images/${p.id}.jpg" alt="${p.name}"></div>`;
 
 function showProducts() {
@@ -44,7 +41,6 @@ function showDetail(id) {
   if (!$('#detail').open) $('#detail').showModal();
 }
 
-// ===== 4. Cart =====
 function showCart() {
   let sub = 0, count = 0;
   $('#items').innerHTML = Object.entries(cart).map(([id, qty]) => {
@@ -70,7 +66,6 @@ function showCart() {
   try { localStorage.setItem('sabr-rm', JSON.stringify(cart)); } catch (e) {}
 }
 
-// Picture flies from the clicked button to the cart button
 function fly(button, id) {
   const from = button.getBoundingClientRect(), to = $('#openCart').getBoundingClientRect();
   const dot = new Image();
@@ -99,13 +94,11 @@ function toast(text) {
   toastTimer = setTimeout(() => $('#toast').classList.remove('on'), 1600);
 }
 
-// ===== 5. Checkout =====
 function goTo(step) {
   $$('[data-step]').forEach(el => el.classList.toggle('on', el.dataset.step == step));
   $$('.steps li').forEach((li, i) => li.classList.toggle('on', i <= step));
 }
 
-// ===== 6. Forms =====
 function validate(form) {
   for (const field of form.querySelectorAll('input, textarea')) {
     const value = field.value.trim();
@@ -157,7 +150,6 @@ $('#payForm').addEventListener('submit', e => {
   }, 2200);
 });
 
-// ===== 7. Clicks =====
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-add],[data-view],[data-change],[data-remove],[data-c],[data-go],.close');
   if (!t) return;
@@ -183,7 +175,6 @@ $('#apply').addEventListener('click', () => {
   showCart();
 });
 
-// Cards tilt towards the mouse
 $('#grid').addEventListener('pointermove', e => {
   const card = e.target.closest('.product');
   if (!card || still || e.pointerType !== 'mouse') return;
@@ -196,7 +187,6 @@ $('#grid').addEventListener('pointerout', e => {
   if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
 });
 
-// ===== 8. Scroll animation =====
 const clamp = n => Math.min(1, Math.max(0, n));
 const mix = (a, b, t) => a + (b - a) * t;
 const part = (p, from, to) => { const n = clamp((p - from) / (to - from)); return n * n * (3 - 2 * n); };
@@ -233,7 +223,6 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-// ===== 9. Start =====
 addReview('Aisyah', 'Crisp, fresh and full of filling.');
 addReview('Ravi', 'The family box was gone in minutes.');
 showProducts();
